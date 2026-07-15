@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questionário Relação Pai-Filha — Valentina Batista Pavão</title>
+  <style>
+    :root {
+      --azul: #0E6FA3;
+      --rosa: #D81B60;
+      --amarelo: #FBBC2E;
+      --verde: #B5D56A;
+      --texto: #1f2933;
+      --cinza: #64748b;
+      --fundo: #f5f8fb;
+      --branco: #ffffff;
+      --borda: #d9e2ec;
+      --erro: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #f8fbfd 0%, #fff8e6 100%);
+      color: var(--texto);
+      line-height: 1.55;
+    }
+
+    header {
+      background: var(--azul);
+      color: #fff;
+      padding: 24px 16px;
+      text-align: center;
+      border-bottom: 8px solid var(--amarelo);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: .2px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 1rem;
+      opacity: .95;
+    }
+
+    main {
+      width: min(980px, 94vw);
+      margin: 28px auto 48px;
+    }
+
+    .card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(14, 111, 163, .12);
+      margin-bottom: 20px;
+    }
+
+    .step { display: none; }
+    .step.active { display: block; }
+
+    .progress-wrap {
+      background: #e9f2f7;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 12px 0 8px;
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, var(--verde), var(--azul));
+      height: 100%;
+      width: 0%;
+      transition: width .25s ease;
+    }
+
+    .progress-text {
+      color: var(--cinza);
+      font-size: .92rem;
+      text-align: right;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      color: var(--azul);
+      margin: 0 0 16px;
+      font-size: 1.45rem;
+      border-left: 8px solid var(--rosa);
+      padding-left: 12px;
+    }
+
+    h3 {
+      color: var(--rosa);
+      margin: 24px 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .highlight {
+      background: #fff7df;
+      border-left: 8px solid var(--amarelo);
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    .green-box {
+      background: #f5faec;
+      border-left: 8px solid var(--verde);
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin: 18px 0 8px;
+      color: #25364a;
+    }
+
+    .question {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      margin: 16px 0;
+      background: #ffffff;
+    }
+
+    .question-title {
+      font-weight: 700;
+      color: var(--azul);
+      margin-bottom: 8px;
+    }
+
+    .help {
+      color: var(--cinza);
+      font-size: .95rem;
+      margin: 4px 0 10px;
+    }
+
+    textarea, input[type="text"], input[type="date"], input[type="number"] {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font: inherit;
+      color: var(--texto);
+      background: #fbfdff;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      outline: 3px solid rgba(14, 111, 163, .18);
+      border-color: var(--azul);
+      background: #fff;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 8px 14px;
+      margin: 12px 0;
+    }
+
+    .check-item {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      font-weight: 400;
+      margin: 0;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      margin-top: 24px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: .95rem;
+      transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+    }
+
+    button:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(31, 41, 51, .14); }
+    button:active { transform: translateY(0); }
+
+    .btn-primary { background: var(--azul); color: #fff; }
+    .btn-secondary { background: var(--rosa); color: #fff; }
+    .btn-warning { background: var(--amarelo); color: #1f2933; }
+    .btn-green { background: var(--verde); color: #1f2933; }
+    .btn-light { background: #e2e8f0; color: #25364a; }
+
+    .hidden { display: none; }
+    .required-note { color: var(--erro); font-size: .92rem; margin-top: 8px; display: none; }
+    .required-note.show { display: block; }
+
+    .validation-summary {
+      display: none;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-left: 8px solid var(--erro);
+      color: #7f1d1d;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      font-weight: 700;
+    }
+
+    .validation-summary.show { display: block; }
+
+    .question.error, .field-error {
+      border-color: var(--erro) !important;
+      background: #fff7f7 !important;
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, .12);
+    }
+
+    .missing-label {
+      color: var(--erro);
+      font-weight: 800;
+    }
+
+    .data-confirm {
+      border: 1px solid #d9e2ec;
+      border-radius: 14px;
+      padding: 16px;
+      background: #f8fbfd;
+      margin: 12px 0;
+    }
+
+    .data-confirm strong { color: var(--azul); }
+
+    .review-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      white-space: pre-wrap;
+      max-height: 520px;
+      overflow: auto;
+      font-size: .92rem;
+    }
+
+    footer {
+      width: min(980px, 94vw);
+      margin: 0 auto 30px;
+      color: var(--cinza);
+      font-size: .88rem;
+      text-align: center;
+    }
+
+    @media print {
+      body { background: #fff; }
+      header, .progress-wrap, .progress-text, .button-row, footer { display: none !important; }
+      main { width: 100%; margin: 0; }
+      .card { box-shadow: none; border: 0; padding: 0; }
+      .step { display: block !important; page-break-after: always; }
+      .step[data-skip-print="true"] { display: none !important; }
+      textarea, input { border: 1px solid #777; }
+      .question { break-inside: avoid; }
+      @page { margin: 1.5cm; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Questionário Complementar para Pais</h1>
+    <p>Relação Pai-Filha — Valentina Batista Pavão</p>
+  </header>
+
+  <main>
+    <div class="progress-wrap" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-text" id="progressText">Etapa 1</div>
+
+    <form id="questionarioForm" action="https://formspree.io/f/xvzezzrg" method="POST">
+      <input type="hidden" name="_subject" value="Questionário Relação Pai-Filha — Valentina Batista Pavão" />
+      <section class="card step active" data-step="1" data-skip-print="true">
+        <h2>Termo de ciência, sigilo e consentimento</h2>
+        <div class="highlight">
+          <p>As informações registradas neste questionário possuem caráter sigiloso e serão utilizadas exclusivamente para fins de acompanhamento, análise e planejamento de intervenções. Seu uso, armazenamento e compartilhamento devem respeitar os princípios de confidencialidade, responsabilidade profissional e proteção da pessoa atendida, conforme previsto no Código de Ética Profissional do Psicólogo e nas diretrizes éticas aplicáveis à prática do Analista do Comportamento.</p>
+        </div>
+        <div class="green-box">
+          <p>Este questionário é um instrumento complementar de coleta de informações e não possui finalidade diagnóstica isolada. As informações serão analisadas em conjunto com outros dados clínicos e contextuais.</p>
+          <p>Ao clicar em <strong>“ESTOU DE ACORDO E ACEITO”</strong>, declaro que compreendi as informações acima, concordo voluntariamente em responder este questionário e comprometo-me a fornecer informações verdadeiras, completas e compatíveis com minha percepção dos fatos.</p>
+        </div>
+        <div class="button-row">
+          <button type="button" class="btn-secondary" onclick="naoAceitar()">NÃO ACEITO</button>
+          <button type="button" class="btn-primary" onclick="aceitarConsentimento()">ESTOU DE ACORDO E ACEITO</button>
+        </div>
+      </section>
+
+      <section class="card step" data-step="2">
+        <h2>Conferência dos dados pessoais</h2>
+        <p>Por favor, confira os dados abaixo antes de prosseguir.</p>
+        <div class="data-confirm">
+          <p><strong>Nome da criança:</strong> Valentina Batista Pavão</p>
+          <p><strong>Responsáveis pela criança:</strong> Ana Paula Batista da Silva, mãe, e Ari Pavão Neto, pai.</p>
+        </div>
+        <div class="button-row">
+          <button type="button" class="btn-green" onclick="dadosCorretos()">DADOS CORRETOS</button>
+          <button type="button" class="btn-warning" onclick="mostrarCorrecaoDados()">DADOS INCORRETOS</button>
+        </div>
+        <div id="correcaoDados" class="hidden">
+          <h3>Preencha as informações corretas</h3>
+          <label for="nomeCriancaCorreto">Nome correto da criança</label>
+          <input type="text" id="nomeCriancaCorreto" name="Nome correto da criança" />
+          <label for="nomeMaeCorreto">Nome da mãe/responsável</label>
+          <input type="text" id="nomeMaeCorreto" name="Nome da mãe/responsável" />
+          <label for="nomePaiCorreto">Nome do pai/responsável</label>
+          <input type="text" id="nomePaiCorreto" name="Nome do pai/responsável" />
+          <label for="parentescoRespondente">Grau de parentesco da pessoa respondente</label>
+          <input type="text" id="parentescoRespondente" name="Grau de parentesco da pessoa respondente" />
+          <label for="obsCorrecaoDados">Observações sobre a correção dos dados</label>
+          <textarea id="obsCorrecaoDados" name="Observações sobre a correção dos dados"></textarea>
+        </div>
+        <div class="button-row">
+          <button type="button" class="btn-light" onclick="voltar()">VOLTAR</button>
+          <button type="button" class="btn-primary" onclick="proxima()">PRÓXIMA PÁGINA</button>
+        </div>
+      </section>
+
+      <section class="card step" data-step="3">
+        <h2>Identificação do preenchimento</h2>
+        <label for="dataPreenchimento">Data do preenchimento <span style="color:#b91c1c">*</span></label>
+        <input type="date" id="dataPreenchimento" name="Data do preenchimento" required />
+        <label for="respondentes">Nome da pessoa ou das pessoas que estão respondendo <span style="color:#b91c1c">*</span></label>
+        <input type="text" id="respondentes" name="Nome da pessoa ou das pessoas que estão respondendo" required />
+        <p class="required-note" id="erroIdentificacao">Preencha a data e o nome de quem está respondendo para continuar.</p>
+        <div class="button-row">
+          <button type="button" class="btn-light" onclick="voltar()">VOLTAR</button>
+          <button type="button" class="btn-primary" onclick="validarIdentificacao()">PRÓXIMA PÁGINA</button>
+        </div>
+      </section>
+
+      <section class="card step" data-step="4">
+        <h2>Objetivo e orientações</h2>
+        <div class="green-box">
+          <p><strong>Objetivo:</strong> compreender melhor a relação entre Valentina e seu pai, especialmente diante dos relatos de resistência, rigidez ou dificuldade de aproximação. As respostas auxiliarão na identificação dos contextos em que esses comportamentos ocorrem, das possíveis funções desses comportamentos e das formas mais adequadas de intervenção gradual.</p>
+        </div>
+        <div class="highlight">
+          <p><strong>Orientações para o preenchimento:</strong> não há respostas certas ou erradas. O mais importante é relatar situações reais, exemplos recentes e a forma como cada pessoa costuma reagir. Sempre que possível, descrevam o que aconteceu antes, durante e depois do comportamento da criança.</p>
+        </div>
+        <div class="button-row">
+          <button type="button" class="btn-light" onclick="voltar()">VOLTAR</button>
+          <button type="button" class="btn-primary" onclick="proxima()">ESTOU CIENTE</button>
+        </div>
+      </section>
+
+      <section class="card step" data-step="5">
+        <h2>A. Caracterização geral da relação</h2>
+        <div class="question"><div class="question-title">1. Como você descreveria, de forma geral, a relação entre Valentina e o pai?</div><p class="help">Descreva convivência, afeto, diálogo, brincadeiras, cuidados, limites, proximidade física e emocional.</p><textarea name="1. Relação geral entre Valentina e o pai"></textarea></div>
+        <div class="question"><div class="question-title">2. Essa relação sempre foi assim ou houve mudanças ao longo do desenvolvimento?</div><p class="help">Caso tenha havido mudanças, descreva quando começaram e se houve algum evento, mudança de rotina, conflito, alteração familiar, escolar ou emocional.</p><textarea name="2. Mudanças ao longo do desenvolvimento"></textarea></div>
+        <div class="question"><div class="question-title">3. Como vocês percebem a resistência de Valentina em relação ao pai?</div><p class="help">Ex.: evita contato, responde de forma ríspida, recusa ajuda, rejeita brincadeiras, prefere a mãe, ignora o pai, demonstra irritação, impaciência, vergonha, medo, desconforto ou oposição.</p><textarea name="3. Percepção da resistência em relação ao pai"></textarea></div>
+        <div class="question"><div class="question-title">4. Quando vocês dizem que Valentina é “dura” com o pai, como isso aparece?</div><p class="help">Descrevam falas, expressões faciais, postura corporal, tom de voz, comportamentos e atitudes.</p><textarea name="4. Como aparece a dureza com o pai"></textarea></div>
+        <div class="button-row"><button type="button" class="btn-light" onclick="voltar()">VOLTAR</button><button type="button" class="btn-primary" onclick="proxima()">PRÓXIMA PÁGINA</button></div>
+      </section>
+
+      <section class="card step" data-step="6">
+        <h2>B. Contextos em que a resistência aparece ou diminui</h2>
+        <div class="question"><div class="question-title">5. Em quais situações Valentina costuma apresentar maior resistência ao pai?</div><div class="checkbox-grid">
+          <label class="check-item"><input type="checkbox" name="5. Situações de maior resistência" value="Quando o pai tenta brincar">Quando o pai tenta brincar</label>
+          <label class="check-item"><input type="checkbox" name="5. Situações de maior resistência" value="Quando o pai oferece ajuda">Quando o pai oferece ajuda</label>
+          <label class="check-item"><input type="checkbox" name="5. Situações de maior resistência" value="Quando o pai dá uma orientação">Quando o pai dá uma orientação</label>
+          <label class="check-item"><input type="checkbox" name="5. Situações de maior resistência" value="Quando o pai estabelece limite">Quando o pai estabelece limite</label>
+          <label class="check-item"><input type="checkbox" name="5. Situações de maior resistência" value="Quando o pai chama atenção">Quando o pai chama atenção</label>
+          <label class="check-item"><input type="checkbox" name="5. Situações de maior resistência" value="Quando o pai tenta demonstrar carinho">Quando o pai tenta demonstrar carinho</label>
+          <label class="check-item"><input type="checkbox" name="5. Situações de maior resistência" value="Quando o pai tenta conversar">Quando o pai tenta conversar</label>
+          <label class="check-item"><input type="checkbox" name="5. Situações de maior resistência" value="Quando o pai participa da rotina de cuidados">Quando o pai participa da rotina de cuidados</label>
+          <label class="check-item"><input type="checkbox" name="5. Situações de maior resistência" value="Quando a mãe está presente">Quando a mãe está presente</label>
+          <label class="check-item"><input type="checkbox" name="5. Situações de maior resistência" value="Quando a mãe não está presente">Quando a mãe não está presente</label>
+          <label class="check-item"><input type="checkbox" name="5. Situações de maior resistência" value="Momentos de cansaço">Momentos de cansaço</label>
+          <label class="check-item"><input type="checkbox" name="5. Situações de maior resistência" value="Momentos de fome">Momentos de fome</label>
+          <label class="check-item"><input type="checkbox" name="5. Situações de maior resistência" value="Mudanças de rotina">Mudanças de rotina</label>
+          <label class="check-item"><input type="checkbox" name="5. Situações de maior resistência" value="Situações sociais">Situações sociais</label>
+        </div><label for="sitResistenciaOutros">Outros contextos ou detalhes</label><textarea id="sitResistenciaOutros" name="5. Outros contextos ou detalhes"></textarea></div>
+        <div class="question"><div class="question-title">6. Existem momentos em que Valentina aceita melhor a presença, ajuda ou interação com o pai?</div><p class="help">Descrevam situações em que a relação funciona melhor: brincadeira específica, passeio, conversa, atividade de interesse dela, momento do dia, contexto sem cobrança, rotina previsível etc.</p><textarea name="6. Momentos em que aceita melhor o pai"></textarea></div>
+        <div class="question"><div class="question-title">7. Quais momentos ou atividades pai e filha costumam compartilhar no dia a dia?</div><p class="help">Ex.: brincadeiras, refeições, passeios, conversas, rotina de higiene, escola, deveres, leitura, música, jogos, celular, cuidados antes de dormir, atividades fora de casa.</p><textarea name="7. Atividades compartilhadas no dia a dia"></textarea></div>
+        <div class="question"><div class="question-title">8. Como Valentina costuma se comportar quando está sozinha com o pai?</div><textarea name="8. Comportamento quando está sozinha com o pai"></textarea></div>
+        <div class="question"><div class="question-title">9. O comportamento de Valentina com o pai muda quando a mãe ou outras pessoas estão presentes?</div><textarea name="9. Mudança de comportamento com outras pessoas presentes"></textarea></div>
+        <div class="button-row"><button type="button" class="btn-light" onclick="voltar()">VOLTAR</button><button type="button" class="btn-primary" onclick="proxima()">PRÓXIMA PÁGINA</button></div>
+      </section>
+
+      <section class="card step" data-step="7">
+        <h2>C. Iniciativa, aproximação e papéis familiares</h2>
+        <div class="question"><div class="question-title">10. Como costuma ocorrer a iniciativa de interação entre pai e filha?</div><div class="checkbox-grid">
+          <label class="check-item"><input type="checkbox" name="10. Iniciativa de interação" value="O pai costuma procurar mais Valentina">O pai costuma procurar mais Valentina</label>
+          <label class="check-item"><input type="checkbox" name="10. Iniciativa de interação" value="Valentina costuma procurar mais o pai">Valentina costuma procurar mais o pai</label>
+          <label class="check-item"><input type="checkbox" name="10. Iniciativa de interação" value="Ambos procuram um ao outro">Ambos procuram um ao outro</label>
+          <label class="check-item"><input type="checkbox" name="10. Iniciativa de interação" value="A interação acontece por necessidade da rotina">A interação acontece por necessidade da rotina</label>
+          <label class="check-item"><input type="checkbox" name="10. Iniciativa de interação" value="A interação depende da mediação da mãe">A interação depende da mediação da mãe</label>
+        </div><label>Descrevam exemplos</label><textarea name="10. Exemplos de iniciativa de interação"></textarea></div>
+        <div class="question"><div class="question-title">11. Como Valentina costuma reagir quando o pai tenta se aproximar afetivamente?</div><p class="help">Ex.: abraçar, beijar, elogiar, brincar, sentar perto, fazer carinho, conversar, perguntar sobre o dia.</p><textarea name="11. Reação à aproximação afetiva do pai"></textarea></div>
+        <div class="question"><div class="question-title">12. Como Valentina costuma reagir quando o pai estabelece limites ou dá orientações?</div><textarea name="12. Reação a limites ou orientações do pai"></textarea></div>
+        <div class="question"><div class="question-title">13. O pai costuma ocupar mais qual papel na rotina de Valentina?</div><div class="checkbox-grid">
+          <label class="check-item"><input type="checkbox" name="13. Papel do pai na rotina" value="Brincadeiras">Brincadeiras</label>
+          <label class="check-item"><input type="checkbox" name="13. Papel do pai na rotina" value="Cuidados básicos">Cuidados básicos</label>
+          <label class="check-item"><input type="checkbox" name="13. Papel do pai na rotina" value="Levar ou buscar em compromissos">Levar ou buscar em compromissos</label>
+          <label class="check-item"><input type="checkbox" name="13. Papel do pai na rotina" value="Refeições">Refeições</label>
+          <label class="check-item"><input type="checkbox" name="13. Papel do pai na rotina" value="Sono">Sono</label>
+          <label class="check-item"><input type="checkbox" name="13. Papel do pai na rotina" value="Escola/deveres">Escola/deveres</label>
+          <label class="check-item"><input type="checkbox" name="13. Papel do pai na rotina" value="Limites e regras">Limites e regras</label>
+          <label class="check-item"><input type="checkbox" name="13. Papel do pai na rotina" value="Conversas afetivas">Conversas afetivas</label>
+          <label class="check-item"><input type="checkbox" name="13. Papel do pai na rotina" value="Passeios">Passeios</label>
+          <label class="check-item"><input type="checkbox" name="13. Papel do pai na rotina" value="Atividades de lazer">Atividades de lazer</label>
+          <label class="check-item"><input type="checkbox" name="13. Papel do pai na rotina" value="Pouca participação na rotina">Pouca participação na rotina</label>
+        </div><label>Descrevam detalhes</label><textarea name="13. Detalhes sobre o papel do pai na rotina"></textarea></div>
+        <div class="question"><div class="question-title">14. Como o pai costuma reagir quando Valentina é resistente, ríspida ou “dura” com ele?</div><textarea name="14. Reação do pai diante da resistência"></textarea></div>
+        <div class="question"><div class="question-title">15. Como a mãe costuma reagir quando percebe dificuldade na relação entre Valentina e o pai?</div><textarea name="15. Reação da mãe diante da dificuldade na relação"></textarea></div>
+        <div class="button-row"><button type="button" class="btn-light" onclick="voltar()">VOLTAR</button><button type="button" class="btn-primary" onclick="proxima()">PRÓXIMA PÁGINA</button></div>
+      </section>
+
+      <section class="card step" data-step="8">
+        <h2>D. Possíveis variáveis relacionadas</h2>
+        <div class="question"><div class="question-title">16. Valentina costuma comparar o pai com a mãe?</div><p class="help">Ex.: prefere que a mãe faça algo, diz que “só a mãe sabe”, recusa ajuda do pai, aceita da mãe o que não aceita do pai, ou apresenta comportamentos diferentes com cada um.</p><textarea name="16. Comparação entre pai e mãe"></textarea></div>
+        <div class="question"><div class="question-title">17. Existem temas, falas ou atitudes do pai que parecem incomodar mais Valentina?</div><p class="help">Ex.: brincadeiras específicas, tom de voz, volume da voz, forma de tocar, jeito de orientar, perguntas, correções, insistência, mudanças inesperadas, aproximação física, comentários, cobranças.</p><textarea name="17. Temas falas ou atitudes do pai que incomodam"></textarea></div>
+        <div class="question"><div class="question-title">18. Existem características sensoriais ou de rotina que podem influenciar a resistência com o pai?</div><p class="help">Considere barulho, toque, cheiro, forma de falar, intensidade da brincadeira, mudanças de planos, previsibilidade, cansaço, fome, sono, roupas, ambiente ou excesso de estímulos.</p><textarea name="18. Variáveis sensoriais ou de rotina"></textarea></div>
+        <div class="question"><div class="question-title">19. Quais são os principais pontos positivos da relação entre pai e filha?</div><textarea name="19. Pontos positivos da relação pai e filha"></textarea></div>
+        <div class="question"><div class="question-title">20. O que vocês gostariam que melhorasse na relação entre Valentina e o pai?</div><textarea name="20. Melhorias desejadas na relação"></textarea></div>
+        <div class="button-row"><button type="button" class="btn-light" onclick="voltar()">VOLTAR</button><button type="button" class="btn-primary" onclick="proxima()">PRÓXIMA PÁGINA</button></div>
+      </section>
+
+      <section class="card step" data-step="9">
+        <h2>E. Registro de situação específica — análise funcional</h2>
+        <p class="help">Descrevam exemplos recentes, informando o que aconteceu antes, como Valentina reagiu e como a situação terminou.</p>
+        <h3>Situação 1</h3>
+        <div class="question"><div class="question-title">Antecedente</div><p class="help">O que estava acontecendo imediatamente antes do comportamento ocorrer? Informe onde aconteceu, quem estava presente, o que as pessoas faziam ou diziam e se houve pedido, orientação, brincadeira, limite, tentativa de aproximação ou mudança na rotina.</p><textarea name="Situação 1 - Antecedente"></textarea></div>
+        <div class="question"><div class="question-title">Resposta — comportamento de Valentina</div><p class="help">Descreva exatamente o que Valentina fez, falou e como se expressou.</p><textarea name="Situação 1 - Resposta comportamento de Valentina"></textarea></div>
+        <div class="question"><div class="question-title">Consequência</div><p class="help">O que aconteceu logo depois? Como o pai, a mãe ou outras pessoas reagiram? O comportamento diminuiu, continuou ou aumentou?</p><textarea name="Situação 1 - Consequência"></textarea></div>
+        <h3>Situação 2</h3>
+        <div class="question"><div class="question-title">Antecedente</div><textarea name="Situação 2 - Antecedente"></textarea></div>
+        <div class="question"><div class="question-title">Resposta — comportamento de Valentina</div><textarea name="Situação 2 - Resposta comportamento de Valentina"></textarea></div>
+        <div class="question"><div class="question-title">Consequência</div><textarea name="Situação 2 - Consequência"></textarea></div>
+        <h3>Situação 3</h3>
+        <div class="question"><div class="question-title">Antecedente</div><textarea name="Situação 3 - Antecedente"></textarea></div>
+        <div class="question"><div class="question-title">Resposta — comportamento de Valentina</div><textarea name="Situação 3 - Resposta comportamento de Valentina"></textarea></div>
+        <div class="question"><div class="question-title">Consequência</div><textarea name="Situação 3 - Consequência"></textarea></div>
+        <div class="button-row"><button type="button" class="btn-light" onclick="voltar()">VOLTAR</button><button type="button" class="btn-primary" onclick="proxima()">PRÓXIMA PÁGINA</button></div>
+      </section>
+
+      <section class="card step" data-step="10">
+        <h2>F. Estratégias já tentadas e planejamento gradual</h2>
+        <div class="question"><div class="question-title">22. O que já foi tentado para melhorar a relação entre Valentina e o pai?</div><textarea name="22. Estratégias já tentadas"></textarea></div>
+        <div class="question"><div class="question-title">23. Das estratégias já tentadas, quais pareceram ajudar, mesmo que pouco?</div><textarea name="23. Estratégias que ajudaram"></textarea></div>
+        <div class="question"><div class="question-title">24. Das estratégias já tentadas, quais pareceram piorar a resistência?</div><textarea name="24. Estratégias que pioraram a resistência"></textarea></div>
+        <div class="question"><div class="question-title">25. Em uma escala de 0 a 10, como vocês avaliam atualmente a qualidade da relação entre Valentina e o pai?</div><p class="help">0 = relação muito difícil, com grande afastamento ou conflito. 10 = relação muito próxima, leve e satisfatória.</p><input type="number" min="0" max="10" name="25. Nota qualidade da relação" /><label>Explique o motivo da nota</label><textarea name="25. Motivo da nota qualidade da relação"></textarea></div>
+        <div class="question"><div class="question-title">26. Em uma escala de 0 a 10, o quanto vocês percebem que Valentina aceita aproximações graduais do pai?</div><p class="help">0 = não aceita nenhuma aproximação. 10 = aceita aproximações com facilidade.</p><input type="number" min="0" max="10" name="26. Nota aceitação de aproximações graduais" /><label>Explique o motivo da nota</label><textarea name="26. Motivo da nota aceitação de aproximações graduais"></textarea></div>
+        <div class="question"><div class="question-title">27. Em uma escala de 0 a 10, o quanto o pai se sente seguro para se aproximar de Valentina sem gerar conflito?</div><p class="help">0 = nada seguro. 10 = totalmente seguro.</p><input type="number" min="0" max="10" name="27. Nota segurança do pai para aproximação" /><label>Explique o motivo da nota</label><textarea name="27. Motivo da nota segurança do pai"></textarea></div>
+        <div class="question"><div class="question-title">28. Há algo que o pai gostaria de dizer sobre como se sente nessa relação?</div><textarea name="28. Relato do pai sobre a relação"></textarea></div>
+        <div class="question"><div class="question-title">29. Há algo que a mãe gostaria de dizer sobre como percebe essa relação?</div><textarea name="29. Relato da mãe sobre a relação"></textarea></div>
+        <div class="question"><div class="question-title">30. Quais cuidados vocês consideram importantes para que essa aproximação aconteça aos poucos?</div><textarea name="30. Cuidados para aproximação gradual"></textarea></div>
+        <div class="question"><div class="question-title">Observações adicionais</div><textarea name="Observações adicionais"></textarea></div>
+        <div class="button-row"><button type="button" class="btn-light" onclick="voltar()">VOLTAR</button><button type="button" class="btn-primary" onclick="gerarRevisao()">REVISAR RESPOSTAS</button></div>
+      </section>
+
+      <section class="card step" data-step="11">
+        <h2>Revisão antes do envio</h2>
+        <p>Revise as respostas abaixo. Caso seja necessário ajustar alguma informação, clique em <strong>VOLTAR E CORRIGIR</strong>.</p>
+        <div class="review-box" id="reviewBox"></div>
+        <div class="button-row">
+          <button type="button" class="btn-light" onclick="voltar()">VOLTAR E CORRIGIR</button>
+          <button type="button" class="btn-warning" onclick="baixarPDF()">BAIXAR RESPOSTAS EM PDF</button>
+          <button type="button" class="btn-primary" onclick="enviarResposta()">CONFIRMAR E ENVIAR</button>
+        </div>
+      </section>
+
+      <section class="card step" data-step="12" data-skip-print="true">
+        <h2>Questionário finalizado com sucesso! ✅</h2>
+        <div class="green-box">
+          <p><strong>Obrigada por responder a estas perguntas!</strong></p>
+          <p>As respostas foram enviadas automaticamente para o e-mail configurado no Formspree. Você também pode baixar as respostas em PDF para salvar no computador/notebook ou enviar por WhatsApp/e-mail, se desejar.</p>
+        </div>
+        <div class="button-row">
+          <button type="button" class="btn-warning" onclick="baixarPDF()">BAIXAR RESPOSTAS EM PDF</button>
+          <button type="button" class="btn-light" onclick="location.reload()">INICIAR NOVO PREENCHIMENTO</button>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <footer>
+    Documento complementar de coleta de informações. Conteúdo sigiloso e destinado exclusivamente ao acompanhamento, análise e planejamento de intervenções.
+  </footer>
+
+  <script>
+    let etapaAtual = 1;
+    const totalEtapas = 12;
+    let consentimentoAceito = false;
+    let statusDados = "Não informado";
+    let dadosConferidos = false;
+
+    function atualizarTela() {
+      document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+      const atual = document.querySelector(`[data-step="${etapaAtual}"]`);
+      if (atual) atual.classList.add('active');
+      const progresso = Math.round(((etapaAtual - 1) / (totalEtapas - 1)) * 100);
+      document.getElementById('progressBar').style.width = progresso + '%';
+      document.getElementById('progressText').textContent = `Etapa ${etapaAtual} de ${totalEtapas}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function limparErros(secao) {
+      secao.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+      secao.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
+      secao.querySelectorAll('.validation-summary').forEach(el => el.remove());
+      secao.querySelectorAll('.missing-label').forEach(el => el.classList.remove('missing-label'));
+    }
+
+    function tituloDaPergunta(question) {
+      const titulo = question.querySelector('.question-title');
+      return titulo ? titulo.textContent.trim() : 'Pergunta sem título';
+    }
+
+    function marcarPergunta(question, faltantes, textoAlternativo) {
+      question.classList.add('error');
+      const titulo = question.querySelector('.question-title');
+      if (titulo) titulo.classList.add('missing-label');
+      faltantes.push(textoAlternativo || tituloDaPergunta(question));
+    }
+
+    function mostrarResumoValidacao(secao, faltantes) {
+      if (!faltantes.length) return;
+      const resumo = document.createElement('div');
+      resumo.className = 'validation-summary show';
+      resumo.innerHTML = 'Falta responder a(s) seguinte(s) pergunta(s):<br>• ' + faltantes.join('<br>• ');
+      const h2 = secao.querySelector('h2');
+      if (h2 && h2.nextSibling) h2.parentNode.insertBefore(resumo, h2.nextSibling);
+      else secao.prepend(resumo);
+      const primeiroErro = secao.querySelector('.error, .field-error, .validation-summary');
+      if (primeiroErro) primeiroErro.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function campoTemValor(campo) {
+      return campo && String(campo.value || '').trim() !== '';
+    }
+
+    function validarPerguntasDaSecao(secao) {
+      limparErros(secao);
+      const faltantes = [];
+
+      secao.querySelectorAll('.question').forEach(question => {
+        // A seção E (etapa 9) é opcional, conforme solicitado.
+        if (Number(secao.dataset.step) === 9) return;
+
+        const textareas = Array.from(question.querySelectorAll('textarea'));
+        const inputsTextoNumeroData = Array.from(question.querySelectorAll('input[type="text"], input[type="number"], input[type="date"]'));
+        const checkboxes = Array.from(question.querySelectorAll('input[type="checkbox"]'));
+
+        let faltou = false;
+        let detalhe = tituloDaPergunta(question);
+
+        if (checkboxes.length) {
+          const algumMarcado = checkboxes.some(cb => cb.checked);
+          if (!algumMarcado) faltou = true;
+        }
+
+        for (const campo of [...textareas, ...inputsTextoNumeroData]) {
+          if (!campoTemValor(campo)) {
+            // Campos de "outros contextos ou detalhes" da pergunta 5 são complementares; não serão obrigatórios
+            // se a família já marcou ao menos uma opção.
+            if (campo.id === 'sitResistenciaOutros' && checkboxes.some(cb => cb.checked)) continue;
+            faltou = true;
+            campo.classList.add('field-error');
+          }
+        }
+
+        if (faltou) marcarPergunta(question, faltantes, detalhe);
+      });
+
+      mostrarResumoValidacao(secao, faltantes);
+      return faltantes.length === 0;
+    }
+
+    function validarDadosPessoais(secao) {
+      limparErros(secao);
+      const faltantes = [];
+      if (!dadosConferidos) {
+        faltantes.push('Confira os dados pessoais e clique em “DADOS CORRETOS” ou “DADOS INCORRETOS”.');
+      }
+
+      if (statusDados.includes('incorretos')) {
+        const campos = ['nomeCriancaCorreto', 'nomeMaeCorreto', 'nomePaiCorreto', 'parentescoRespondente'];
+        campos.forEach(id => {
+          const campo = document.getElementById(id);
+          if (!campoTemValor(campo)) {
+            campo.classList.add('field-error');
+            const label = secao.querySelector(`label[for="${id}"]`);
+            faltantes.push(label ? label.textContent.trim() : id);
+          }
+        });
+      }
+
+      mostrarResumoValidacao(secao, faltantes);
+      return faltantes.length === 0;
+    }
+
+    function validarIdentificacaoCampos(secao) {
+      limparErros(secao);
+      const faltantes = [];
+      const data = document.getElementById('dataPreenchimento');
+      const resp = document.getElementById('respondentes');
+      if (!campoTemValor(data)) { data.classList.add('field-error'); faltantes.push('Data do preenchimento'); }
+      if (!campoTemValor(resp)) { resp.classList.add('field-error'); faltantes.push('Nome da pessoa ou das pessoas que estão respondendo'); }
+      mostrarResumoValidacao(secao, faltantes);
+      return faltantes.length === 0;
+    }
+
+    function validarEtapaAtual() {
+      const secao = document.querySelector(`[data-step="${etapaAtual}"]`);
+      if (!secao) return true;
+
+      // Etapas de aceite e orientação possuem botões próprios e não exigem perguntas abertas.
+      if ([1, 4, 11, 12].includes(etapaAtual)) return true;
+      if (etapaAtual === 2) return validarDadosPessoais(secao);
+      if (etapaAtual === 3) return validarIdentificacaoCampos(secao);
+      if (etapaAtual === 9) return true;
+      return validarPerguntasDaSecao(secao);
+    }
+
+    function proxima(validar = true) {
+      if (validar && !validarEtapaAtual()) return;
+      if (etapaAtual < totalEtapas) {
+        etapaAtual++;
+        atualizarTela();
+      }
+    }
+
+    function voltar() {
+      if (etapaAtual > 1) {
+        etapaAtual--;
+        atualizarTela();
+      }
+    }
+
+    function aceitarConsentimento() {
+      consentimentoAceito = true;
+      proxima(false);
+    }
+
+    function naoAceitar() {
+      document.querySelector('[data-step="1"]').innerHTML = `
+        <h2>Preenchimento não autorizado</h2>
+        <div class="highlight">
+          <p>Você optou por não aceitar o preenchimento deste questionário. As respostas não serão coletadas.</p>
+          <p>Caso deseje conversar sobre dúvidas antes de responder, entre em contato com a profissional responsável.</p>
+        </div>
+      `;
+    }
+
+    function dadosCorretos() {
+      statusDados = "Dados conferidos como corretos";
+      dadosConferidos = true;
+      document.getElementById('correcaoDados').classList.add('hidden');
+      alert('Dados marcados como corretos. Você pode seguir para a próxima página.');
+    }
+
+    function mostrarCorrecaoDados() {
+      statusDados = "Dados informados como incorretos e corrigidos manualmente";
+      dadosConferidos = true;
+      document.getElementById('correcaoDados').classList.remove('hidden');
+    }
+
+    function validarIdentificacao() {
+      if (validarEtapaAtual()) proxima(false);
+    }
+
+    function coletarRespostas() {
+      const form = document.getElementById('questionarioForm');
+      const fd = new FormData(form);
+      const dados = {};
+
+      for (const [key, value] of fd.entries()) {
+        if (!value || String(value).trim() === '') continue;
+        if (dados[key]) {
+          dados[key] = Array.isArray(dados[key]) ? [...dados[key], value] : [dados[key], value];
+        } else {
+          dados[key] = value;
+        }
+      }
+
+      dados['Consentimento'] = consentimentoAceito ? 'Aceito' : 'Não aceito';
+      dados['Conferência dos dados pessoais'] = statusDados;
+      return dados;
+    }
+
+    function gerarTextoRevisao() {
+      const dados = coletarRespostas();
+      let texto = 'QUESTIONÁRIO COMPLEMENTAR PARA PAIS\nRelação Pai-Filha — Valentina Batista Pavão\n\n';
+      texto += 'NOTA DE SIGILO\nAs informações registradas neste questionário possuem caráter sigiloso e serão utilizadas exclusivamente para fins de acompanhamento, análise e planejamento de intervenções. Seu uso, armazenamento e compartilhamento devem respeitar os princípios de confidencialidade, responsabilidade profissional e proteção da pessoa atendida, conforme previsto no Código de Ética Profissional do Psicólogo e nas diretrizes éticas aplicáveis à prática do Analista do Comportamento.\n\n';
+      for (const key of Object.keys(dados)) {
+        const valor = Array.isArray(dados[key]) ? dados[key].join(', ') : dados[key];
+        texto += `${key}:\n${valor}\n\n`;
+      }
+      return texto;
+    }
+
+    function gerarRevisao() {
+      if (!validarEtapaAtual()) return;
+      document.getElementById('reviewBox').textContent = gerarTextoRevisao();
+      proxima(false);
+    }
+
+    function escaparHTML(texto) {
+      return String(texto || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function baixarPDF() {
+      const texto = gerarTextoRevisao();
+      const janela = window.open('', '_blank');
+      if (!janela) {
+        alert('Não foi possível abrir a janela de impressão. Verifique se o navegador bloqueou pop-ups.');
+        return;
+      }
+
+      const dataAtual = new Date().toLocaleDateString('pt-BR');
+      janela.document.open();
+      janela.document.write(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Respostas — Questionário Valentina Batista Pavão</title>
+  <style>
+    @page { margin: 18mm; }
+    body { font-family: Arial, Helvetica, sans-serif; color: #1f2933; line-height: 1.5; }
+    h1 { color: #0E6FA3; border-bottom: 4px solid #FBBC2E; padding-bottom: 8px; font-size: 22px; }
+    .subtitulo { color: #D81B60; font-weight: 700; margin-bottom: 18px; }
+    .aviso { background: #f5faec; border-left: 8px solid #B5D56A; padding: 12px 14px; margin: 14px 0 22px; }
+    pre { white-space: pre-wrap; font-family: Arial, Helvetica, sans-serif; font-size: 12px; }
+    .rodape { margin-top: 28px; font-size: 11px; color: #64748b; border-top: 1px solid #d9e2ec; padding-top: 10px; }
+    @media print { .no-print { display: none; } }
+    button { background: #0E6FA3; color: white; border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <button class="no-print" onclick="window.print()">SALVAR COMO PDF / IMPRIMIR</button>
+  <h1>Questionário Complementar para Pais</h1>
+  <div class="subtitulo">Relação Pai-Filha — Valentina Batista Pavão</div>
+  <div class="aviso"><strong>Orientação:</strong> na janela de impressão, selecione a opção <strong>Salvar como PDF</strong> para baixar o arquivo e enviar por WhatsApp ou e-mail.</div>
+  <pre>${escaparHTML(texto)}</pre>
+  <div class="rodape">Documento gerado em ${dataAtual}. Conteúdo sigiloso e destinado exclusivamente ao acompanhamento, análise e planejamento de intervenções.</div>
+  <script>setTimeout(function(){ window.print(); }, 500);<\/script>
+</body>
+</html>`);
+      janela.document.close();
+    }
+
+    async function enviarResposta() {
+      const botaoEnviar = event && event.target ? event.target : null;
+      const textoOriginal = botaoEnviar ? botaoEnviar.textContent : '';
+
+      try {
+        if (botaoEnviar) {
+          botaoEnviar.disabled = true;
+          botaoEnviar.textContent = 'ENVIANDO...';
+          botaoEnviar.style.opacity = '.7';
+        }
+
+        const dados = coletarRespostas();
+        const payload = {
+          _subject: 'Questionário Relação Pai-Filha — Valentina Batista Pavão',
+          tipo_de_documento: 'Questionário Complementar para Pais — Relação Pai-Filha',
+          crianca: 'Valentina Batista Pavão',
+          respostas_formatadas: gerarTextoRevisao(),
+          ...dados
+        };
+
+        const resposta = await fetch('https://formspree.io/f/xvzezzrg', {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (resposta.ok) {
+          proxima(false);
+        } else {
+          let mensagem = 'Não foi possível enviar o questionário neste momento.';
+          try {
+            const erro = await resposta.json();
+            if (erro && erro.errors && erro.errors.length) {
+              mensagem += '\n' + erro.errors.map(e => e.message || e.code || '').filter(Boolean).join('\n');
+            }
+          } catch (_) {}
+          alert(mensagem + '\n\nAs respostas continuam nesta página. Você pode baixar em PDF e tentar enviar novamente.');
+        }
+      } catch (erro) {
+        alert('Não foi possível conectar ao serviço de envio. Verifique a internet e tente novamente.\n\nAs respostas continuam nesta página. Você pode baixar em PDF para enviar manualmente.');
+      } finally {
+        if (botaoEnviar) {
+          botaoEnviar.disabled = false;
+          botaoEnviar.textContent = textoOriginal;
+          botaoEnviar.style.opacity = '1';
+        }
+      }
+    }
+
+    // Remove o destaque vermelho quando a pessoa começa a responder.
+    document.addEventListener('input', function(event) {
+      const campo = event.target;
+      if (campo.matches('textarea, input[type="text"], input[type="date"], input[type="number"]')) {
+        if (campoTemValor(campo)) campo.classList.remove('field-error');
+      }
+    });
+
+    document.addEventListener('change', function(event) {
+      if (event.target.matches('input[type="checkbox"]')) {
+        const question = event.target.closest('.question');
+        if (question && Array.from(question.querySelectorAll('input[type="checkbox"]')).some(cb => cb.checked)) {
+          question.classList.remove('error');
+          const titulo = question.querySelector('.question-title');
+          if (titulo) titulo.classList.remove('missing-label');
+        }
+      }
+    });
+
+    atualizarTela();
+  </script>
+</body>
+</html>
